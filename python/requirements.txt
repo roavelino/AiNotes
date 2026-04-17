@@ -1,0 +1,32 @@
+# ─── Core CLI & DB ──────────────────────────────────────────────
+click
+
+# ─── Audio recording ────────────────────────────────────────────
+soundcard
+numpy
+
+# ─── Windows-specific: call detection & process enumeration ────
+pycaw; sys_platform == "win32"
+psutil
+comtypes; sys_platform == "win32"
+
+# ─── Speech-to-text (GPU accelerated via CTranslate2) ──────────
+faster-whisper
+
+# CUDA runtime DLLs (Windows only — required for GPU inference)
+# These ship the cuBLAS / cuDNN libs that CTranslate2 loads.
+nvidia-cublas-cu12; sys_platform == "win32"
+nvidia-cudnn-cu12; sys_platform == "win32"
+nvidia-cuda-runtime-cu12; sys_platform == "win32"
+
+# ─── Speaker diarization (100% local, no auth tokens) ──────────
+# PyTorch with CUDA 12.4 — install via:
+#   pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu124
+# Listed here for reference; the Torch wheels require the --index-url above.
+torch
+torchaudio
+speechbrain
+scikit-learn
+
+# ─── Build-time (for creating the standalone exe) ──────────────
+pyinstaller

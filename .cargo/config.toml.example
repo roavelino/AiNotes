@@ -1,0 +1,14 @@
+# Copy this file to .cargo/config.toml if you want to build with the
+# GNU (MinGW-w64) toolchain on Windows. This is only needed if your default
+# rustup target is x86_64-pc-windows-gnu. For the default MSVC toolchain
+# you can safely skip this file.
+#
+# Requires MSYS2 installed at C:\msys64 with the mingw-w64-x86_64-gcc
+# package. Adjust the paths below if your install differs.
+
+[target.x86_64-pc-windows-gnu]
+linker = "C:/msys64/mingw64/bin/gcc.exe"
+ar = "C:/msys64/mingw64/bin/ar.exe"
+
+[env]
+DLLTOOL = "C:/msys64/mingw64/bin/dlltool.exe"
